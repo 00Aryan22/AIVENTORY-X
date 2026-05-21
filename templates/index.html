@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIVENTORY Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo"><span>📦</span> AIVENTORY</div>
+        <div class="navbar-links">
+            <a href="#dashboard" class="navbar-link active" data-tab="dashboard">Dashboard</a>
+            <a href="#products" class="navbar-link" data-tab="products">Products</a>
+            <a href="#inventory" class="navbar-link" data-tab="inventory">Inventory</a>
+            <a href="#billing" class="navbar-link" data-tab="billing">Billing</a>
+            <a href="#orders" class="navbar-link" data-tab="orders">Orders</a>
+            <a href="#ai" class="navbar-link" data-tab="ai">AI Insights</a>
+            <a href="{{ url_for('auth.logout') }}" class="navbar-link" style="color:#ff6b6b">Logout</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>AI-Powered Inventory Management</h1>
+        <p>Manage products, stock, billing, and ML insights in one place.</p>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <div id="dashboard" class="tab-content active">
+                <h2 class="section-header">Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-number" id="totalProducts">0</div><div>Total Products</div></div>
+                    <div class="stat-card"><div class="stat-number" id="totalValue">₹0</div><div>Inventory Value</div></div>
+                    <div class="stat-card"><div class="stat-number" id="lowStock">0</div><div>Low Stock Items</div></div>
+                    <div class="stat-card"><div class="stat-number" id="totalSales">₹0</div><div>Total Sales</div></div>
+                </div>
+                <div id="lowStockAlert"></div>
+                <div class="chart-box"><canvas id="salesChart" height="120"></canvas></div>
+            </div>
+
+            <div id="products" class="tab-content">
+                <h2 class="section-header">Product Management</h2>
+                <div class="form-row">
+                    <input type="text" id="productName" placeholder="Product name">
+                    <select id="productCategory">
+                        <option value="">Category</option>
+                        <option>Electronics</option><option>Clothing</option>
+                        <option>Food</option><option>Books</option><option>Other</option>
+                    </select>
+                    <input type="number" id="productPrice" placeholder="Price" step="0.01">
+                    <input type="number" id="productStock" placeholder="Stock">
+                </div>
+                <button class="btn btn-primary" onclick="addProduct()">Add Product</button>
+                <input type="text" id="productSearch" placeholder="Search..." onkeyup="searchProducts()" style="margin:16px 0;width:100%">
+                <table id="productsTable">
+                    <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="inventory" class="tab-content">
+                <h2 class="section-header">Inventory Management</h2>
+                <div class="form-row">
+                    <select id="inventoryProduct"><option value="">Select product</option></select>
+                    <input type="number" id="inventoryQuantity" placeholder="Quantity">
+                    <select id="inventoryAction"><option value="add">Add Stock</option><option value="remove">Remove Stock</option></select>
+                </div>
+                <button class="btn btn-success" onclick="updateInventory()">Update Stock</button>
+                <table style="margin-top:20px">
+                    <thead><tr><th>Product</th><th>Stock</th><th>Category</th><th>Value</th><th>Status</th></tr></thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="billing" class="tab-content">
+                <h2 class="section-header">Billing System</h2>
+                <div class="form-row">
+                    <select id="billProduct"><option value="">Select product</option></select>
+                    <input type="number" id="billQuantity" placeholder="Quantity" min="1">
+                    <select id="paymentMethod"><option value="cash">Cash</option><option value="online">Online (QR)</option></select>
+                </div>
+                <button class="btn btn-primary" onclick="addToBill()">Add to Bill</button>
+                <div id="billItems"></div>
+                <div id="billSummary" class="bill-item" style="display:none;">
+                    <div>Subtotal: ₹<span id="billSubtotal">0</span></div>
+                    <div>Tax (<span id="taxRateLabel">18</span>%): ₹<span id="billTax">0</span></div>
+                    <div style="font-size:1.2rem;font-weight:bold;">Total: ₹<span id="totalAmount">0</span></div>
+                </div>
+                <div id="qrCodeContainer"></div>
+                <button class="btn btn-success" id="processBillBtn" style="display:none" onclick="processBill()">Process Bill</button>
+                <button class="btn btn-danger" id="clearBillBtn" style="display:none" onclick="clearBill()">Clear</button>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <h2 class="section-header">Order History</h2>
+                <button class="btn btn-primary" onclick="loadOrders()">Refresh Orders</button>
+                <div id="ordersList" style="margin-top:16px"></div>
+            </div>
+
+            <div id="ai" class="tab-content">
+                <h2 class="section-header">AI Insights</h2>
+                <button class="btn btn-primary" onclick="loadAIInsights()">Refresh AI Analysis</button>
+                <div id="aiResults" style="margin-top:20px"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200">
+        <div class="modal-content" style="margin:10% auto;max-width:400px">
+            <h3>Edit Product</h3>
+            <input type="text" id="editProductName" style="width:100%;margin:8px 0">
+            <select id="editProductCategory" style="width:100%;margin:8px 0">
+                <option>Electronics</option><option>Clothing</option><option>Food</option><option>Books</option><option>Other</option>
+            </select>
+            <input type="number" id="editProductPrice" step="0.01" style="width:100%;margin:8px 0">
+            <button class="btn btn-primary" onclick="updateProduct()">Save</button>
+            <button class="btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

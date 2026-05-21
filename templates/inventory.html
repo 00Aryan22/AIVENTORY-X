@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - AIVENTORY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo">📦 AIVENTORY</div>
+        <div class="navbar-links">
+            <a class="navbar-link" href="{{ url_for('pages.index') }}">Dashboard</a>
+            <a class="navbar-link" href="{{ url_for('pages.products_page') }}">Products</a>
+            <a class="navbar-link active" href="{{ url_for('pages.inventory_page') }}">Inventory</a>
+            <a class="navbar-link" href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="content">
+            <h2 class="section-header">Inventory Overview</h2>
+            <table>
+                <tr><th>Product</th><th>Stock</th><th>Category</th><th>Price</th><th>Status</th></tr>
+                {% for p in products %}
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td>{{ p.category }}</td>
+                    <td>₹{{ p.price }}</td>
+                    <td>{% if p.stock < 10 %}<span style="color:#ff6b6b">Low Stock</span>{% else %}In Stock{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

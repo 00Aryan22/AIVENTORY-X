@@ -1,0 +1,10 @@
+flask
+flask-cors
+psycopg2-binary
+werkzeug
+qrcode
+pillow
+pandas
+numpy
+scikit-learn
+python-dotenv

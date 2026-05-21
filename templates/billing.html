@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - AIVENTORY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo">📦 AIVENTORY</div>
+        <div class="navbar-links">
+            <a class="navbar-link" href="{{ url_for('pages.index') }}">Dashboard</a>
+            <a class="navbar-link active" href="{{ url_for('pages.billing_page') }}">Billing</a>
+            <a class="navbar-link" href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="content">
+            <p>Use the <a href="{{ url_for('pages.index') }}#billing">Dashboard Billing tab</a> for full billing with QR payments.</p>
+            <p>{{ products|length }} products available for billing.</p>
+        </div>
+    </div>
+</body>
+</html>

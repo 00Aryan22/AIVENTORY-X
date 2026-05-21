@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════
+   AIVENTORY X — Design System & CSS Engine
+   Premium Glassmorphism Dark SaaS Theme
+   ════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #09090b;
+  --bg-secondary: #111113;
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-red: #ef4444;
+  --accent-amber: #f59e0b;
+  --radius: 14px;
+  --sidebar-width: 260px;
+}
+
+/* ── Base Reset ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Global Background Orbs ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -40%;
+  left: -20%;
+  width: 70vw;
+  height: 70vh;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -30%;
+  right: -20%;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ════════════════════════════════════════════════════
+   GLASS COMPONENT SYSTEM
+   ════════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* ── Core Glass Panel ── */
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  }
+
+  /* ── Elevated Glass Card ── */
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-card:hover {
+    @apply border-white/[0.14];
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* ── Interactive Glass Button ── */
+  .glass-button {
+    @apply px-5 py-2.5 rounded-xl font-semibold text-sm text-white cursor-pointer border border-white/10;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(99, 102, 241, 0.9) 100%);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  .glass-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 1) 0%, rgba(99, 102, 241, 1) 100%);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+  }
+
+  .glass-button:active:not(:disabled) {
+    transform: translateY(0px);
+  }
+
+  .glass-button:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  /* ── Glass Input Field ── */
+  .glass-input {
+    @apply w-full px-4 py-3 rounded-xl text-white text-sm border border-white/[0.08] outline-none;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    color: var(--text-primary);
+  }
+
+  .glass-input::placeholder {
+    @apply text-zinc-500;
+  }
+
+  .glass-input:focus {
+    @apply border-blue-500/50;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  }
+
+  /* ── Status Badges ── */
+  .badge-success { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20; }
+  .badge-warning { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20; }
+  .badge-danger  { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20; }
+  .badge-info    { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20; }
+  .badge-purple  { @apply px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20; }
+
+  /* ── Loading Skeleton ── */
+  .skeleton {
+    @apply rounded-xl bg-white/5 animate-pulse;
+  }
+
+  /* ── Gradient Text ── */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  }
+
+  /* ── Floating Action Button ── */
+  .fab {
+    @apply fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-40 cursor-pointer;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .fab:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.5);
+  }
+
+  /* ── Data Table Styles ── */
+  .data-table { @apply w-full text-sm text-left; }
+  .data-table thead tr { @apply border-b border-white/5 bg-black/20; }
+  .data-table thead th { @apply p-4 text-zinc-400 font-medium text-xs uppercase tracking-wider; }
+  .data-table tbody tr { @apply border-b border-white/[0.04] hover:bg-white/[0.03] transition-colors; }
+  .data-table tbody td { @apply p-4 text-sm; }
+
+  /* ── Page Header ── */
+  .page-header {
+    @apply flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8;
+  }
+
+  .page-title {
+    @apply text-2xl md:text-3xl font-bold text-white tracking-tight;
+  }
+
+  .page-subtitle {
+    @apply text-zinc-400 mt-1 text-sm;
+  }
+
+  /* ── Divider ── */
+  .divider { @apply border-t border-white/[0.06] my-6; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+}
+
+/* ════════════════════════════════════════════════════
+   ANIMATIONS
+   ════════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.4s ease forwards; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 8s linear infinite; }
+
+/* ════════════════════════════════════════════════════
+   RECHARTS OVERRIDES (Match glass theme)
+   ════════════════════════════════════════════════════ */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #18181b !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5) !important;
+}
+
+.recharts-legend-item-text { color: #a1a1aa !important; font-size: 12px !important; }
+
+/* ════════════════════════════════════════════════════
+   MOBILE SIDEBAR OVERLAY
+   ════════════════════════════════════════════════════ */
+
+.sidebar-overlay {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden;
+}
+
+/* ════════════════════════════════════════════════════
+   COMMAND PALETTE
+   ════════════════════════════════════════════════════ */
+
+.cmd-palette-backdrop {
+  @apply fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-start justify-center pt-[15vh] px-4;
+}
+
+.cmd-palette-box {
+  @apply w-full max-w-2xl glass-panel overflow-hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+/* ════════════════════════════════════════════════════
+   PRINT STYLES (Invoice)
+   ════════════════════════════════════════════════════ */
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .glass-panel, .glass-card { background: white !important; border: 1px solid #e4e4e7 !important; }
+  .no-print { display: none !important; }
+}
